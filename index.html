@@ -34,7 +34,7 @@ input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;bord
 #bd-l{margin:0;padding:0;list-style:none}#bd-l li{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:2px solid var(--rule);font-weight:800;line-height:1.25}
 #bd-l i{font-style:normal;font-size:17px}#bd-l span{font-size:18px;overflow-wrap:anywhere}#bd-l em{font-style:normal;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #bd-l li.me{background:#ffd60a;color:#14130f;border:4px solid #14130f;border-radius:12px}
-#bd-pod li.no span{font-size:15px}#bd-pod li.no i{background:none;border:3px dashed #fff;border-bottom:0;color:#fff}
+#bd-pod li.no span{font-size:14px;white-space:nowrap}#bd-pod li.no i{background:none;border:3px dashed #fff;border-bottom:0;color:#fff}
 #bd-l li.no{color:var(--sub);border-bottom-style:dashed}#bd-l li.no span{font-size:16px}
 #bd-l li.out{margin-top:16px;border:4px solid #14130f;border-radius:12px;background:#ffd60a;color:#14130f}#bd-l small{display:block;font-size:15px;line-height:1.4}
 #bd-l q,#bd-talk q{quotes:none;display:block;font-weight:700;font-size:16px;line-height:1.45;overflow-wrap:anywhere}#bd-l q{margin-top:3px}
@@ -46,12 +46,35 @@ input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;bord
 .bd2{display:grid;gap:12px;margin-top:20px}.bd2 button,.bd2 a{min-height:56px;font-size:17px;margin:0;width:100%}
 #bd-in>small{display:block;font-size:14px;line-height:1.55;color:var(--sub);font-weight:700;margin-top:22px}
 @media(min-width:760px){#bd-top>*,#bd-in{max-width:760px}#bd-top{padding-top:26px}#bd-top h2{font-size:58px}#bd-top p{font-size:18px}#bd-pod{gap:16px;margin-top:20px}#bd-pod span{font-size:24px}#bd-pod em{font-size:38px}#bd-pod li.p1 i{height:130px;font-size:64px}#bd-pod li.p2 i{height:94px;font-size:44px}#bd-pod i{height:66px;font-size:40px}#bd-l li{padding:13px 10px;grid-template-columns:4em minmax(0,1fr) auto}#bd-l i{font-size:20px}#bd-l span{font-size:23px}#bd-l em{font-size:30px}#bd-l q,#bd-talk q{font-size:20px}#bd-talk p{font-size:17px}#bd-pod li.no span{font-size:18px}.bd2{grid-template-columns:1fr 1fr}#bd-form{margin-inline:0;border:4px solid var(--red);border-radius:18px}}
+/* 1位の押し方 */
+#rp-o{width:100%;min-height:64px;font-size:19px;line-height:1.3;background:var(--ink);color:#fff;--sh:var(--red);margin:0 0 14px;overflow-wrap:anywhere}#rp-n{font-size:15px;line-height:1.5;font-weight:700;color:var(--sub);margin:0 0 12px}
+#rp{margin:0 -16px 18px;padding:12px 16px 16px;background:#fff6dd;color:#14130f;border-block:4px solid #14130f}#rp-top{display:flex;align-items:center;gap:10px}#rp-h{flex:1;margin:0;font-size:20px;line-height:1.3;overflow-wrap:anywhere}#rp-x{min-height:44px;padding:0 14px;font-size:15px;--dp:3px}
+#rp-lane{position:relative;height:118px;margin:12px -16px 0;background:#3a3d45;overflow:hidden;border-block:4px dashed #ffd60a}#rp-lane>i{position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#ffd60a}#rp-lane.hit>i{background:#fff;width:14px;margin-left:-7px}
+#rp-lane small{position:absolute;top:5px;color:#fff;font-size:14px;font-weight:800}#rp-lane small:nth-of-type(1){left:10px}#rp-lane small:nth-of-type(2){right:10px}
+.rpc{position:absolute;left:50%;bottom:10px;width:104px;height:54px;margin-left:-52px;background:#fff;color:#14130f;border:5px solid #14130f;border-radius:26px 12px 9px 9px;display:grid;place-content:center;font:900 30px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;will-change:transform;visibility:hidden}.rpc.sud{background:var(--red);color:#fff;border-color:var(--gold)}
+.rpc.mk{background:none;border:5px dashed #ff8c96;color:#ff8c96}.rpc.mk.ok{background:#ff8a1f;border:5px solid #14130f;color:#14130f}.rpc.mk::before{content:"";position:absolute;left:50%;width:4px;margin-left:-2px;bottom:calc(100% + 5px);height:60px;background:#fff;box-shadow:0 0 0 2px #14130f}
+#rp-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px}#rp-v{margin:0;font-size:20px;line-height:1.3;font-weight:800;min-height:2.6em;display:grid;align-content:center;padding:4px 10px;border-radius:12px}#rp-v.ok{background:#ff8a1f;color:#14130f}#rp-v.ng{background:#d81427;color:#fff}
+#rp-t{display:grid;place-content:center;width:84px;height:84px;border-radius:50%;border:5px solid #14130f;background:#fff;color:#14130f;font-weight:800;font-size:18px}#rp-t.on{background:var(--red);color:#fff;transform:scale(.88)}
+#rp-go{width:100%;min-height:58px;font-size:20px;margin-top:12px;background:var(--red);color:#fff;--sh:var(--dk)}#rp-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}#rp-sp button{min-height:46px;font-size:16px;border-width:3px;border-radius:14px;--dp:3px;padding:0}#rp-sp button[aria-pressed=true]{background:#14130f;color:#fff}
+#rp-a{display:grid;place-content:center;text-align:center;text-decoration:none;min-height:60px;font-size:19px;line-height:1.3;margin-top:14px;background:var(--gold);color:#14130f;--sh:#14130f}#rp-a[hidden]{display:none}#rp-a small{display:block;font-size:14px;font-weight:700}
+#rp-s{font-size:16px;line-height:1.5;font-weight:800;margin:16px 0 0}#rp .ax{display:flex;justify-content:space-between;font-size:14px;font-weight:800;line-height:1.2;margin:14px 86px 4px 46px}
+#rp-l{margin:0;padding:0;list-style:none}#rp-l button{width:100%;min-height:44px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"n t p" "n x p";column-gap:10px;align-items:center;text-align:left;border:0;border-bottom:2px solid #e6d9b5;border-radius:0;background:none;color:#14130f;box-shadow:none;padding:5px 2px;transform:none}
+#rp-l b{grid-area:n;font-size:20px;font-variant-numeric:tabular-nums;text-align:center}#rp-l .tr{grid-area:t;position:relative;height:16px;background:linear-gradient(#14130f,#14130f) 50%/3px 100% no-repeat,linear-gradient(#cbbd93,#cbbd93) 50%/100% 3px no-repeat}#rp-l .tr.no{opacity:.35}#rp-l .tr i{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#d81427;border:2px solid #14130f}#rp-l .tr i.ok{background:#ff8a1f}
+#rp-l .tx{grid-area:x;font-size:14px;line-height:1.35;font-weight:700}#rp-l em{grid-area:p;min-width:66px;text-align:right;font-style:normal;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}#rp-l .now button{background:#ffd60a}#rp>small{display:block;font-size:14px;font-weight:700;margin-top:12px}
+@media(min-width:760px){#rp{margin-inline:0;border:4px solid #14130f;border-radius:18px}#rp-lane{height:150px}.rpc{width:130px;height:68px;margin-left:-65px;font-size:38px}#rp-v{font-size:26px}}
 /* 練習へ戻る */
 .bk{display:grid;place-items:center;text-decoration:none;text-align:center;background:var(--gold);color:var(--ink);min-height:60px;font-size:22px;--sh:var(--ink);--dp:4px}#bd-top .bk{width:100%;margin:12px auto 4px}.bk[hidden]{display:none!important}</style></head><body><main id="rank">
 <div id="bd-top"><h2>みんなの順位</h2><a class="btn bk" hidden>もう一回遊ぶ</a><p id="bk-n" hidden>お年玉ラリーは、送られてきたお年玉のリンクから遊べます。</p><p id="bd-sub"></p><div id="bd-tab" role="group" aria-label="級"></div><ol id="bd-pod"></ol></div>
 <div id="bd-in"><form id="bd-form" hidden><h3 id="bd-h"></h3><label for="bd-n">名前（あだ名で）</label><input id="bd-n" type="text" maxlength="12" autocomplete="off" enterkeyhint="next"><label for="bd-k">感想（なくてもOK）</label><input id="bd-k" type="text" maxlength="100" autocomplete="off" enterkeyhint="done">
 <p class="see">名前、点、感想、押したタイミングが、このページのリンクを知っている全員に見えます。本名でない方が安心です。次からは、同じ名前なら、ボタン1回ですぐ載ります。</p><button type="submit" id="bd-go">この名前で載せる</button></form>
-<p id="bd-m" role="status"></p><div id="bd-talk"></div><ol id="bd-l"></ol>
+<p id="bd-m" role="status"></p><button type="button" id="rp-o" hidden></button><p id="rp-n" hidden></p>
+<section id="rp" hidden aria-label="1位の押し方"><div id="rp-top"><h3 id="rp-h"></h3><button type="button" id="rp-x">閉じる</button></div>
+<div id="rp-lane" aria-hidden="true"><small>遅い</small><small>早い</small><i></i><div class="rpc mk" id="rp-m"></div><div class="rpc" id="rp-c"></div></div>
+<div id="rp-b"><p id="rp-v"></p><span id="rp-t" aria-hidden="true">通った</span></div>
+<button type="button" id="rp-go">▶ 見る</button><div id="rp-sp" role="group" aria-label="速さ"><button type="button" data-s="0.4" aria-pressed="false">ゆっくり</button><button type="button" data-s="1" aria-pressed="true">ふつう</button><button type="button" data-s="2.5" aria-pressed="false">早送り</button></div>
+<a class="btn" id="rp-a" hidden>曲つきで見る<small>お年玉ラリーの画面で開きます</small></a>
+<p id="rp-s"></p><p class="ax" aria-hidden="true"><span>遅い</span><span>ぴったり</span><span>早い</span></p><ol id="rp-l"></ol><small>音は出ません。車を押すと、そこから見られます。</small></section>
+<div id="bd-talk"></div><ol id="bd-l"></ol>
 <div class="bd2"><a class="btn bk" hidden>もう一回遊ぶ</a><button type="button" id="bd-re">今すぐ新しくする</button><button type="button" id="bd-del" hidden>自分の点を消す</button><!--BD-EXTRA--></div>
 <small>開いている間は、20秒ごとに自動で新しくなります。表に残すのは、名前、級、点、感想、押したタイミング、送った時刻と、送ったスマホを見分けるための番号だけです。同じ名前は、いちばん良い点だけが残ります。困る感想は、お年玉をくれた人に知らせてください。消せます。点は遊んだ人のスマホで数えた物なので、遊び用の順位です。</small></div>
 </main>
@@ -81,7 +104,7 @@ const draw=()=>{
  const li=(c,k,n,s)=>{const l=document.createElement("li");l.className=c;l.append(el("i",k),n,el("em",s));return l},L=a.slice(3).filter(r=>r.k<=WIN).map(r=>li(r.me?"me":"",r.k+"位",talk(el("span",r.n),r),P(r.s)));
  if(ready)for(let k=Math.max(4,a.length+1);k<=WIN;k++)L.push(li("no",k+"位",el("span",empty),""));
  for(const r of a)if(r.me&&r.k>WIN){const n=talk(el("span",r.n),r);n.append(el("small","入賞まで、あと"+bye(r.s)+"点"));L.push(li("out",r.k+"位",n,P(r.s)))}
- $("bd-l").replaceChildren(...L);
+ $("bd-l").replaceChildren(...L);api.ontop?.(lv,a[0],ready);
  $("bd-del").hidden=!rows.some(r=>r.me);$("bd-form").hidden=!got||got.l!==lv};
 /* quiet=今の言葉を消さない */
 const same=a=>JSON.stringify(a)===JSON.stringify(rows);
@@ -128,6 +151,47 @@ return{
  async add(l,n,s,k,v){const h=await auth(),o=await own(l),same=o.find(x=>x.n===n);const low=!!same&&same.s>=s;if(low&&(!k||k===same.k))return"kept";k=k||same?.k||"";if(low){s=same.s;v=same.v}const used=o.map(x=>x.id),id=same?.id||[0,1,2,3,4].map(i=>me.uid+"_"+i).find(x=>!used.includes(x));if(!id)throw er("1台のスマホから載せられるのは、1つの級に5人までです。");
   await post(`${F}/v1/${root}:commit`,{writes:[{update:{name:`${dir(l)}/${id}`,fields:{n:{stringValue:n},s:{integerValue:String(s)},...(k?{k:{stringValue:k}}:{}),...(v?{v:{stringValue:v}}:{})}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}]}]},h);return low?"talk":"ok"},
  async remove(l){const h=await auth();const o=await own(l);if(o.length)await post(`${F}/v1/${root}:commit`,{writes:o.map(x=>({delete:`${dir(l)}/${x.id}`}))},h)}}};
+/* 1位の押し方を、音なしで見せる。CH=級ごとの [曲の版, [[キターの時刻, 見え始めてからの長さ, 車番]...]]。時刻は0.001秒。選手の名前と曲は入れない
+   v=曲の版;突然の車の時刻,ずれ;車ごとのずれ;車がいない時に押した時刻 */
+const Replay=(CH,song)=>{
+const $=i=>document.getElementById(i),RU={l1:{per:1,cap:40,miss:60,air:0},l2:{per:2,cap:80,miss:120,air:0},l3:{per:3,cap:120,miss:200,air:30,bonus:150,sud:200}};
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},cs=o=>Math.round(Math.abs(o)/10);
+const num=x=>/^-?\d{1,6}$/.test(x)?+x:x==="x"?null:NaN;
+const read=(l,r)=>{const c=CH[l],u=RU[l],p=String(r?.v||"").split(";");if(!c||p.length!==4)return"none";if(p[0]!==c[0])return"old";
+ const o=p[2].split(",").map(num),air=p[3]?p[3].split(",").map(num):[],sd=p[1]?p[1].split(",").map(num):null;
+ if(o.length!==c[1].length||[...o,...air,...(sd||[])].some(Number.isNaN)||air.includes(null)||(sd&&(sd.length!==2||sd[0]==null)))return"bad";
+ const a=c[1].map(([t,k,no],i)=>({t,k,no,o:o[i]}));if(sd)a.push({t:sd[0],k:160,no:7,o:sd[1],sud:true});a.sort((x,y)=>x.t-y.t);
+ for(const x of a)x.d=x.sud?x.o==null?u.sud:-u.bonus:x.o==null?u.miss:cs(x.o)<=2?0:Math.min(u.cap,cs(x.o)*u.per);
+ const s=1000-a.reduce((n,x)=>n+x.d,0)-air.length*u.air;if(Math.abs(s-r.s)>3)return"bad"; // 点と合わない記録は出さない
+ return{a,air,l,r,u}};
+const say=x=>x.sud?x.o==null?"逃した":"押せた！":x.o==null?"押し忘れ":cs(x.o)<=2?"オンタイム":(x.o<0?"早着 ":"遅着 ")+(cs(x.o)/100).toFixed(2)+"秒",pm=d=>d>0?"−"+d:d<0?"＋"+-d:"減点なし",ok=x=>x.o!=null&&(x.sud||cs(x.o)<=2);
+let D=null,key="",p=0,i=0,last=0,on=false,sp=1;
+const B=900,A=1000,stop=()=>{on=false;$("rp-go").textContent=i>=(D?.a.length||0)?"▶ もう一度見る":"▶ 続きを見る"};
+const row=n=>{for(const[j,e]of[...$("rp-l").children].entries())e.classList.toggle("now",j===n)};
+const X=(x,q)=>(q-x.t)/x.k,W=()=>($("rp-lane").clientWidth||360)/2+56;
+const paint=()=>{const x=D.a[i],c=$("rp-c"),m=$("rp-m");if(!x)return;const q=X(x,p),hit=x.o!=null&&p>=x.t+x.o;
+ c.style.visibility=Math.abs(q)<=1.02?"visible":"hidden";c.textContent=x.no;c.classList.toggle("sud",!!x.sud);c.style.transform=`translateX(${(-q*W()).toFixed(1)}px)`;
+ m.style.visibility=hit?"visible":"hidden";if(hit){m.textContent=x.no;m.className="rpc mk"+(ok(x)?" ok":"");m.style.transform=`translateX(${(-Math.max(-.72,Math.min(.72,x.sud?0:x.o/x.k))*W()).toFixed(1)}px)`}
+ $("rp-lane").classList.toggle("hit",p>=x.t&&p<x.t+160);$("rp-t").classList.toggle("on",hit&&p<x.t+x.o+220);
+ const show=hit||(x.o==null&&p>x.t+500),t=show?x.no+"番 "+say(x)+"　"+pm(x.d):x.no+"番が来ます";if($("rp-v").textContent!==t)$("rp-v").textContent=t;$("rp-v").className=show?ok(x)?"ok":"ng":""};
+const go=n=>{i=n;p=D.a[n].t-Math.max(B,D.a[n].k+150);row(n)};
+/* 車のいない所は飛ばして、1台ずつ見せる */
+const loop=now=>{if(!on)return;if(!$("rp").getClientRects().length){stop();return}p+=Math.min(80,now-last)*sp;last=now;if(p>D.a[i].t+A){if(i+1>=D.a.length){paint();i=D.a.length;stop();return}go(i+1)}paint();requestAnimationFrame(loop)};
+const play=()=>{on=true;last=performance.now();$("rp-go").textContent="■ 止める";requestAnimationFrame(loop)};
+$("rp-go").addEventListener("click",()=>{if(on)return stop();if(i>=D.a.length)go(0);play()});
+for(const b of $("rp-sp").children)b.addEventListener("click",()=>{sp=+b.dataset.s;for(const x of $("rp-sp").children)x.setAttribute("aria-pressed",String(x===b))});
+$("rp-x").addEventListener("click",()=>{stop();$("rp").hidden=true;$("rp-o").hidden=false;$("rp-o").focus()});
+$("rp-o").addEventListener("click",()=>{$("rp").hidden=false;$("rp-o").hidden=true;go(0);paint();$("rp").scrollIntoView({block:"start"});play()});
+const list=()=>$("rp-l").replaceChildren(...D.a.map((x,n)=>{const l=el("li",x.sud?"sud":""),b=el("button"),k=el("span","tr"),d=el("i");b.type="button";if(x.o==null)k.classList.add("no");else{d.style.left=(50-Math.max(-1,Math.min(1,x.sud?0:x.o/300))*46)+"%";d.className=ok(x)?"ok":"";k.append(d)}b.append(el("b","",x.no),k,el("span","tx",say(x)),el("em","",pm(x.d)));b.addEventListener("click",()=>{go(n);paint();$("rp-lane").scrollIntoView({block:"center"});if(!on)play()});l.append(b);return l}));
+/* 曲つきで見る時に、遊ぶページへ渡す名札。英字と数字だけ */
+const Z="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",z=(n,w)=>{let s="";while(w--){s=Z[n%62]+s;n=Math.floor(n/62)}return s},zo=o=>z(o==null?3843:Math.max(0,Math.min(3000,o+1500)),2);
+const tag=()=>{const s=D.a.find(x=>x.sud);return"rp"+D.l[1]+D.r.v.slice(0,6)+(s?z(s.t,3)+zo(s.o):"zzzzz")+D.a.filter(x=>!x.sud).map(x=>zo(x.o)).join("")+D.air.map(t=>z(t,3)).join("")};
+return(l,r,ready)=>{const k=ready?l+"|"+(r?r.n+r.s+r.v:""):"";if(k===key)return;key=k;on=false;$("rp").hidden=true;const n=$("rp-n");$("rp-o").hidden=true;n.hidden=true;if(!ready||!r)return;
+ const d=read(l,r);if(typeof d==="string"){n.hidden=false;n.textContent=d==="old"?"曲が新しくなったので、1位の押し方は出せません。":d==="bad"?"1位の押し方は、点と合わないので出していません。":"今の1位には、押した記録がありません。次の1位から、押し方が見られます。";return}
+ D=d;i=0;$("rp-o").hidden=false;$("rp-o").textContent="▶ 1位 "+r.n+"さんの押し方を見る";$("rp-h").textContent="1位 "+r.n+"さん";list();
+ const c=D.a.filter(x=>!x.sud&&x.o!=null),e=c.filter(x=>cs(x.o)<=2).length,m=c.reduce((a,x)=>a+x.o,0)/(c.length||1);
+ $("rp-s").textContent="オンタイム"+e+"台、早着"+c.filter(x=>cs(x.o)>2&&x.o<0).length+"台、遅着"+c.filter(x=>cs(x.o)>2&&x.o>0).length+"台。"+(cs(m)<=1?"早着と遅着のくせは、ほとんどありません。":"平均で"+(Math.abs(m)/1000).toFixed(2)+"秒"+(m<0?"早め":"遅め")+"です。")+(D.air.length?"車がいない時に"+D.air.length+"回押しています。":"");
+ song(tag())}};
 /* 開いた時の # から、合言葉(b)、級(l)、点(s)、名前(n)を受け取る。点と名前は受け取ったら # から消す */
 const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally", "seed": ["B0VffmmGBmfs1ei2RC7Oqxp03rB2", "J2zjx8vtaKRHvnBEmLkXLHK7Gdt1"]};
 /* 戻り先(g)は、決まった2つのページの番号だけを通す。ここには番号の指紋(GP)だけを置く。
@@ -136,10 +200,12 @@ const GP=["a45bfceb13d5575cfa957920abc73136b34ab9e2a4af5aebbbdf48ee3324e58b", "c
 known=async t=>GP.includes([...await sha(t)].map(x=>x.toString(16).padStart(2,"0")).join("")),
 /* 遊ぶページから今開いたばかり(r)で、元の画面が後ろに残っている時は、ここを閉じて戻る。画面が増えない */
 fresh=Q.get("r")==="1"&&!!document.referrer&&history.length<=1;
+let back="",onback=null;
 (async()=>{let to="";try{if(g&&await known(g))to=g;else{const k=await sha("back:"+b),d=String.fromCharCode(...GX.match(/../g).map((x,i)=>parseInt(x,16)^k[i]));if(await known(d))to=d}}catch{}
 if(!to){document.getElementById("bk-n").hidden=false;return}
+back="https://claude.ai/artifact/"+to;onback?.();
 for(const a of document.querySelectorAll(".bk")){a.href="https://claude.ai/artifact/"+to;a.hidden=false;a.addEventListener("click",e=>{if(!fresh)return;e.preventDefault();window.close();setTimeout(()=>{location.href=a.href},500)})}})();
 if(!/^[A-Za-z0-9]{20,}$/.test(b)){document.getElementById("bd-m").textContent="お年玉ラリーの「みんなの順位」のボタンから開いてください。";document.getElementById("bd-re").hidden=true}
-else{try{history.replaceState(null,"","#b="+b+"&l="+l+(g?"&g="+g:""))}catch{}Board(FireStore({...CF,board:b})).open(l,s,Q.get("n")||"",Q.get("k")||"",Q.get("v")||"")}
+else{try{history.replaceState(null,"","#b="+b+"&l="+l+(g?"&g="+g:""))}catch{}const BD=Board(FireStore({...CF,board:b})),CH={"l1":["b3ec00",[[7333,666,1],[10000,667,2],[12667,667,3],[15333,666,4],[18000,667,5],[31333,666,1],[34000,667,2],[36667,667,3],[39333,666,4],[42000,667,5],[57333,666,7]]],"l2":["e8ddf2",[[10000,667,1],[12667,667,2],[15333,666,3],[18000,667,4],[20667,667,5],[31333,666,12],[34000,667,13],[36667,667,14],[39333,666,20],[42000,667,22],[47333,666,36],[50000,667,37],[52667,667,38],[55333,666,39],[58000,667,40],[62667,667,7]]],"l3":["dbc3c0",[[10000,667,1],[12667,667,2],[15733,800,3],[18933,800,4],[21489,585,5],[32837,631,12],[35364,632,13],[38567,858,14],[41995,857,20],[44527,558,22],[52085,1000,36],[56085,1000,37],[59335,750,38],[61841,585,39],[65699,1091,40],[71457,667,50],[74123,666,51],[76464,558,52],[78697,558,54],[81738,828,55],[83899,667,41],[110873,615,64],[113335,616,65],[116719,923,66],[120412,923,67],[122935,534,68]]]};let tag="";const song=t=>{if(t)tag=t;const a=document.getElementById("rp-a");if(back&&tag){a.href=back+"#"+tag;a.hidden=false}};BD.ontop=Replay(CH,song);onback=()=>song("");BD.open(l,s,Q.get("n")||"",Q.get("k")||"",Q.get("v")||"")}
 }
 </script></body></html>
