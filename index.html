@@ -41,12 +41,13 @@ input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;bord
 .bd2{display:grid;gap:12px;margin-top:20px}.bd2 button,.bd2 a{min-height:56px;font-size:17px;margin:0;width:100%}
 #bd-in>small{display:block;font-size:14px;line-height:1.55;color:var(--sub);font-weight:700;margin-top:22px}
 @media(min-width:760px){#bd-top>*,#bd-in{max-width:760px}#bd-top{padding-top:26px}#bd-top h2{font-size:58px}#bd-top p{font-size:18px}#bd-pod{gap:16px;margin-top:20px}#bd-pod span{font-size:24px}#bd-pod em{font-size:38px}#bd-pod li.p1 i{height:130px;font-size:64px}#bd-pod li.p2 i{height:94px;font-size:44px}#bd-pod i{height:66px;font-size:40px}#bd-l li{padding:13px 10px;grid-template-columns:4em minmax(0,1fr) auto}#bd-l i{font-size:20px}#bd-l span{font-size:23px}#bd-l em{font-size:30px}.bd2{grid-template-columns:1fr 1fr}#bd-form{margin-inline:0;border:4px solid var(--red);border-radius:18px}}
-</style></head><body><main id="rank">
-<div id="bd-top"><h2>みんなの順位</h2><p id="bd-sub"></p><div id="bd-tab" role="group" aria-label="級"></div><ol id="bd-pod"></ol></div>
+/* 練習へ戻る */
+.bk{display:grid;place-items:center;text-decoration:none;text-align:center;background:var(--gold);color:var(--ink);min-height:60px;font-size:22px;--sh:var(--ink);--dp:4px}#bd-top .bk{width:100%;margin:12px auto 4px}.bk[hidden]{display:none!important}</style></head><body><main id="rank">
+<div id="bd-top"><h2>みんなの順位</h2><a class="btn bk" hidden>もう一回遊ぶ</a><p id="bk-n" hidden>お年玉ラリーは、送られてきたお年玉のリンクから遊べます。</p><p id="bd-sub"></p><div id="bd-tab" role="group" aria-label="級"></div><ol id="bd-pod"></ol></div>
 <div id="bd-in"><form id="bd-form" hidden><h3 id="bd-h"></h3><label for="bd-n">名前（あだ名で）</label><input id="bd-n" type="text" maxlength="12" autocomplete="off" enterkeyhint="done">
 <p class="see">送ると、このページのリンクを知っている全員に見えます。本名でない方が安心です。次からは、同じ名前ならすぐ載ります。</p><button type="submit" id="bd-go">この名前で載せる</button></form>
 <p id="bd-m" role="status"></p><ol id="bd-l"></ol>
-<div class="bd2"><button type="button" id="bd-re">今すぐ新しくする</button><button type="button" id="bd-del" hidden>自分の点を消す</button><!--BD-EXTRA--></div>
+<div class="bd2"><a class="btn bk" hidden>もう一回遊ぶ</a><button type="button" id="bd-re">今すぐ新しくする</button><button type="button" id="bd-del" hidden>自分の点を消す</button><!--BD-EXTRA--></div>
 <small>開いている間は、20秒ごとに自動で新しくなります。表に残すのは、名前、級、点、送った時刻と、送ったスマホを見分けるための番号だけです。同じ名前は、いちばん良い点だけが残ります。点は遊んだ人のスマホで数えた物なので、遊び用の順位です。</small></div>
 </main>
 <script>
@@ -116,7 +117,14 @@ return{
  async remove(l){const h=await auth();const o=await own(l);if(o.length)await post(`${F}/v1/${root}:commit`,{writes:o.map(x=>({delete:`${dir(l)}/${x.id}`}))},h)}}};
 /* 開いた時の # から、合言葉(b)、級(l)、点(s)、名前(n)を受け取る。点と名前は受け取ったら # から消す */
 const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally", "seed": ["B0VffmmGBmfs1ei2RC7Oqxp03rB2", "J2zjx8vtaKRHvnBEmLkXLHK7Gdt1"]};
+/* 戻り先(g)は、決まった2つのページの番号だけを通す。ここには番号の指紋だけを置く */
+const GP=["a45bfceb13d5575cfa957920abc73136b34ab9e2a4af5aebbbdf48ee3324e58b", "cb8d1e54d80dc7ace0fa89d269cad3dec6230c34b389d17ceb3c4e7535dba390"],g=/^[A-Za-z0-9]{22}$/.test(Q.get("g")||"")?Q.get("g"):"",
+/* 遊ぶページから今開いたばかり(r)で、元の画面が後ろに残っている時は、ここを閉じて戻る。画面が増えない */
+fresh=Q.get("r")==="1"&&!!document.referrer&&history.length<=1;
+(async()=>{let ok=false;try{const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(g)))].map(x=>x.toString(16).padStart(2,"0")).join("");ok=!!g&&GP.includes(h)}catch{}
+if(!ok){document.getElementById("bk-n").hidden=false;return}
+for(const a of document.querySelectorAll(".bk")){a.href="https://claude.ai/artifact/"+g;a.hidden=false;a.addEventListener("click",e=>{if(!fresh)return;e.preventDefault();window.close();setTimeout(()=>{location.href=a.href},500)})}})();
 if(!/^[A-Za-z0-9]{20,}$/.test(b)){document.getElementById("bd-m").textContent="お年玉ラリーの「みんなの順位」のボタンから開いてください。";document.getElementById("bd-re").hidden=true}
-else{try{history.replaceState(null,"","#b="+b+"&l="+l)}catch{}Board(FireStore({...CF,board:b})).open(l,s,Q.get("n")||"")}
+else{try{history.replaceState(null,"","#b="+b+"&l="+l+(g?"&g="+g:""))}catch{}Board(FireStore({...CF,board:b})).open(l,s,Q.get("n")||"")}
 }
 </script></body></html>
