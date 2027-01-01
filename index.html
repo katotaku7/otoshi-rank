@@ -107,13 +107,15 @@ const mine=id=>!!me&&id.startsWith(me.uid+"_");
 const row=d=>{const f=d.fields||{},id=d.name.split("/").pop();return{id,n:String(f.n?.stringValue||""),s:Number(f.s?.integerValue),t:Date.parse(f.t?.timestampValue)||0,me:mine(id)}};
 /* 自分の分は、50位より下でも見つけられるように、番号で直接見る */
 const own=async l=>{if(!me)return[];const r=await post(`${F}/v1/${root}:batchGet`,{documents:[0,1,2,3,4].map(i=>`${dir(l)}/${me.uid}_${i}`)});return r.filter(x=>x.found).map(x=>row(x.found))};
+/* 始めに入れておいた点。本人が同じ名前で載せたら、良い方の1つだけを出す */
+const old=x=>!!C.seed&&x.id.startsWith(C.seed+"_"),tidy=a=>{const gone=new Set;for(const o of a.filter(old))for(const r of a)if(!old(r)&&r.n===o.n){if(r.s>=o.s)gone.add(o);else{gone.add(r);o.me=o.me||r.me}}return a.filter(x=>!gone.has(x))};
 return{
- async list(l){const r=await post(`${F}/v1/${root}/boards/${C.board}:runQuery`,{structuredQuery:{from:[{collectionId:l}],orderBy:[{field:{fieldPath:"s"},direction:"DESCENDING"}],limit:50}}).catch(e=>{if(e.http===403)e.say="この順位の表は、いまは開けません。";throw e});return r.filter(x=>x.document).map(x=>row(x.document)).filter(x=>x.n&&Number.isInteger(x.s))},
+ async list(l){const r=await post(`${F}/v1/${root}/boards/${C.board}:runQuery`,{structuredQuery:{from:[{collectionId:l}],orderBy:[{field:{fieldPath:"s"},direction:"DESCENDING"}],limit:50}}).catch(e=>{if(e.http===403)e.say="この順位の表は、いまは開けません。";throw e});return tidy(r.filter(x=>x.document).map(x=>row(x.document)).filter(x=>x.n&&Number.isInteger(x.s)))},
  async add(l,n,s){const h=await auth(),o=await own(l),same=o.find(x=>x.n===n);if(same&&same.s>=s)return"kept";const used=o.map(x=>x.id),id=same?.id||[0,1,2,3,4].map(i=>me.uid+"_"+i).find(x=>!used.includes(x));if(!id)throw er("1台のスマホから載せられるのは、1つの級に5人までです。");
   await post(`${F}/v1/${root}:commit`,{writes:[{update:{name:`${dir(l)}/${id}`,fields:{n:{stringValue:n},s:{integerValue:String(s)}}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}]}]},h);return"ok"},
  async remove(l){const h=await auth();const o=await own(l);if(o.length)await post(`${F}/v1/${root}:commit`,{writes:o.map(x=>({delete:`${dir(l)}/${x.id}`}))},h)}}};
 /* 開いた時の # から、合言葉(b)、級(l)、点(s)、名前(n)を受け取る。点と名前は受け取ったら # から消す */
-const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally"};
+const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally", "seed": "B0VffmmGBmfs1ei2RC7Oqxp03rB2"};
 if(!/^[A-Za-z0-9]{20,}$/.test(b)){document.getElementById("bd-m").textContent="お年玉ラリーの「みんなの順位」のボタンから開いてください。";document.getElementById("bd-re").hidden=true}
 else{try{history.replaceState(null,"","#b="+b+"&l="+l)}catch{}Board(FireStore({...CF,board:b})).open(l,s,Q.get("n")||"")}
 }
