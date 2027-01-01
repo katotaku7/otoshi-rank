@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin">
+<title>みんなの順位</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#d3231b;--dk:#8f120d;--gold:#f4b72f;--bg:#fff;--ink:#1c1110;--sub:#5d4a47;--rule:#ead6d2;--or:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1,h2,h3,b,button{font-weight:800}
+[hidden]{display:none!important}
+button,.btn{font-family:inherit;font-weight:800;color:var(--ink);background:var(--bg);border:4px solid var(--ink);border-radius:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;--sh:#c9b3af;--dp:4px;box-shadow:0 var(--dp) 0 var(--sh);transition:transform .16s cubic-bezier(.3,1.8,.5,1),box-shadow .16s ease-out,filter .16s}
+button.dn,button:active,.btn:active{transform:translateY(var(--dp));box-shadow:0 0 0 var(--sh);filter:brightness(.9);transition-duration:0s}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid #1447e6;outline-offset:2px}
+input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;width:100%}
+/* みんなの順位 */
+#bd{max-width:none;padding:0}
+#bd-top{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:18px 16px 0}
+#bd-top>*{max-width:600px;margin-inline:auto;position:relative}
+#bd-top h2{font:400 clamp(34px,9vw,46px)/1.1 "Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;border:0;padding:0;color:#fff}
+#bd-top p{font-size:15px;line-height:1.45;margin:6px auto 0;font-weight:800}
+#bd-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:14px;padding:0;list-style:none}
+#bd-pod li{text-align:center;color:#fff;font-weight:800;display:grid;align-content:end}
+#bd-pod span{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+#bd-pod em{font:900 24px/1.25 -apple-system,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bd-pod i{font:900 30px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;background:#fff;color:var(--ink);border-radius:12px 12px 0 0;display:grid;place-content:center;margin-top:6px;height:48px}
+#bd-pod li.p1 i{background:var(--gold);height:96px;font-size:46px}#bd-pod li.p2 i{height:68px}
+#bd-pod li.me span,#bd-pod li.me em{background:#ffd60a;color:#14130f}#bd-pod li.me span{border-radius:10px 10px 0 0;padding-top:3px}#bd-pod li.me em{border-radius:0 0 10px 10px}
+#bd-in{max-width:600px;margin:auto;padding:14px 16px 40px}
+#bd-tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto 0}
+#bd-tab button{min-height:50px;font-size:18px;border-color:var(--ink);border-width:3px;border-radius:14px;--dp:3px;--sh:var(--dk);padding:0}#bd-tab button[aria-pressed=true]{background:var(--ink);color:#fff}
+#bd-l{margin:0;padding:0;list-style:none}#bd-l li{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:2px solid var(--rule);font-weight:800;line-height:1.25}
+#bd-l i{font-style:normal;font-size:17px}#bd-l span{font-size:18px;overflow-wrap:anywhere}#bd-l em{font-style:normal;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bd-l li.me{background:#ffd60a;color:#14130f;border:4px solid #14130f;border-radius:12px}
+#bd-m{font-weight:800;min-height:1.6em}#bd-m.ng{color:#a3130c}
+#bd-form{background:#fdecea;margin:0 -16px 14px;padding:16px;border-block:4px solid var(--red)}#bd-form h3{margin:0;font-size:21px;line-height:1.35}#bd-form h3 b{color:var(--red);font-size:30px;white-space:nowrap}
+#bd-form label{display:block;font-weight:800;margin-top:10px}#bd-form p{font-size:15px;line-height:1.5;font-weight:700}#bd-form p.see{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:9px 12px;font-size:16px;font-weight:800;margin-top:12px}
+#bd-go{width:100%;min-height:72px;font-size:22px;margin-top:12px;background:var(--red);color:#fff;--sh:var(--dk);--dp:6px}
+.bd2{display:grid;gap:12px;margin-top:20px}.bd2 button,.bd2 a{min-height:56px;font-size:17px;margin:0;width:100%}
+#bd-in>small{display:block;font-size:14px;line-height:1.55;color:var(--sub);font-weight:700;margin-top:22px}
+@media(min-width:760px){#bd-top>*,#bd-in{max-width:760px}#bd-top{padding-top:26px}#bd-top h2{font-size:58px}#bd-top p{font-size:18px}#bd-pod{gap:16px;margin-top:20px}#bd-pod span{font-size:24px}#bd-pod em{font-size:38px}#bd-pod li.p1 i{height:130px;font-size:64px}#bd-pod li.p2 i{height:94px;font-size:44px}#bd-pod i{height:66px;font-size:40px}#bd-l li{padding:13px 10px;grid-template-columns:4em minmax(0,1fr) auto}#bd-l i{font-size:20px}#bd-l span{font-size:23px}#bd-l em{font-size:30px}.bd2{grid-template-columns:1fr 1fr}#bd-form{margin-inline:0;border:4px solid var(--red);border-radius:18px}}
+</style></head><body><main id="rank">
+<div id="bd-top"><h2>みんなの順位</h2><p id="bd-sub"></p><div id="bd-tab" role="group" aria-label="級"></div><ol id="bd-pod"></ol></div>
+<div id="bd-in"><form id="bd-form" hidden><h3 id="bd-h"></h3><label for="bd-n">名前（あだ名で）</label><input id="bd-n" type="text" maxlength="12" autocomplete="off" enterkeyhint="done">
+<p class="see">送ると、このページのリンクを知っている全員に見えます。本名でない方が安心です。次からは、同じ名前ならすぐ載ります。</p><button type="submit" id="bd-go">この名前で載せる</button></form>
+<p id="bd-m" role="status"></p><ol id="bd-l"></ol>
+<div class="bd2"><button type="button" id="bd-re">今すぐ新しくする</button><button type="button" id="bd-del" hidden>自分の点を消す</button><!--BD-EXTRA--></div>
+<small>開いている間は、20秒ごとに自動で新しくなります。表に残すのは、名前、級、点、送った時刻と、送ったスマホを見分けるための番号だけです。同じ名前は、いちばん良い点だけが残ります。点は遊んだ人のスマホで数えた物なので、遊び用の順位です。</small></div>
+</main>
+<script>
+{
+/* みんなの順位。置き場所(store)は list(級) add(級,名前,点) remove(級) の3つだけ。
+   list は [{id,n,s,t,me}] を返す。画面はどの置き場所でも同じ */
+const Board=store=>{
+const $=i=>document.getElementById(i),LV=[["l1","初級"],["l2","中級"],["l3","上級"]],nm=l=>LV.find(x=>x[0]===l)?.[1]||"",P=x=>(x<0?"−"+-x:x)+"点";
+const clean=s=>{const a=[...String(s||"").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g,"").trim()];while(a.join("").length>12)a.pop();return a.join("")};
+/* 前に載せた名前。次からは、同じ名前なら確かめる画面を出さずに載せる */
+const NK="otoshi-rank-name";let kept="";try{kept=clean(localStorage.getItem(NK))}catch{}const keep=n=>{kept=n;try{localStorage.setItem(NK,n)}catch{}};
+let lv="l1",rows=[],turn=0,got=null,busy=false;
+const say=(t,ng)=>{$("bd-m").textContent=t;$("bd-m").className=ng?"ng":""};
+const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e};
+const why=e=>e?.say||"つながりませんでした。電波のある所で、もう一度押してください。";
+const draw=()=>{
+ $("bd-tab").replaceChildren(...LV.map(([id,n])=>{const b=el("button",n);b.type="button";b.setAttribute("aria-pressed",String(id===lv));b.addEventListener("click",()=>{if(!busy)show(id)});return b}));
+ let k=0;const a=rows.map((r,i)=>({...r,k:k=i&&rows[i-1].s===r.s?k:i+1})); // 同じ点は同じ順位
+ $("bd-sub").textContent=rows.length?nm(lv)+"・"+rows.length+"人"+(rows.length>=50?"まで表示":""):nm(lv);
+ const pod=a.slice(0,3),ord=[pod[1],pod[0],pod[2]];
+ $("bd-pod").replaceChildren(...(pod.length?ord:[]).map((r,i)=>{const l=document.createElement("li");if(!r)return l;l.className="p"+r.k+(r.me?" me":"");l.append(el("span",r.n),el("em",P(r.s)),el("i",r.k));l.setAttribute("aria-label",r.k+"位 "+r.n+" "+P(r.s));return l}));
+ $("bd-l").replaceChildren(...a.slice(3).map(r=>{const l=document.createElement("li");if(r.me)l.className="me";l.append(el("i",r.k+"位"),el("span",r.n),el("em",P(r.s)));return l}));
+ $("bd-del").hidden=!rows.some(r=>r.me);$("bd-form").hidden=!got||got.l!==lv};
+/* quiet=今の言葉を消さない */
+const same=a=>JSON.stringify(a)===JSON.stringify(rows);
+const show=async(l,quiet)=>{const me=++turn;if(l!==lv)rows=[];lv=l;draw();if(!quiet)say("順位を読みこんでいます…");
+ try{const a=await store.list(l);if(me!==turn)return;rows=a.sort((x,y)=>y.s-x.s||x.t-y.t);draw();if(!quiet)say(rows.length?"":"まだだれも載っていません。1番乗りです。")}
+ catch(e){if(me===turn)say(why(e),true)}};
+/* 裏で読む。変わった時だけ描き直し、つながらない時は何も言わない */
+const look=async()=>{const me=turn;try{const a=(await store.list(lv)).sort((x,y)=>y.s-x.s||x.t-y.t);if(me!==turn||busy||same(a))return;rows=a;draw()}catch{}};
+const work=async f=>{if(busy)return;busy=true;for(const i of["bd-go","bd-del","bd-re"])$(i).disabled=true;try{await f()}catch(e){say(why(e),true)}finally{busy=false;for(const i of["bd-go","bd-del","bd-re"])$(i).disabled=false}};
+const send=n=>work(async()=>{say("送っています…");const g=got,r=await store.add(g.l,n,g.s);keep(n);api.onname?.(n);got=null;draw();await show(g.l,true);const i=rows.findIndex(x=>x.me&&x.n===n);
+  const k=i<0?0:rows.filter(x=>x.s>rows[i].s).length+1;say(r==="kept"?n+"さんの前の点の方が良いので、前の点を残しました。":k?n+"さんの点が、"+nm(g.l)+"の"+k+"位に載りました。":"載せました。50位までに入ると、ここに出ます。");(document.querySelector("#bd-l .me")||$("bd-m")).scrollIntoView({block:"center"})});
+$("bd-form").addEventListener("submit",e=>{e.preventDefault();const n=clean($("bd-n").value);if(!n){say("名前を入れてください。あだ名で大丈夫です。",true);$("bd-n").focus();return}
+ $("bd-n").blur();send(n)});
+$("bd-re").addEventListener("click",()=>work(()=>show(lv)));
+let sure=0;const un=()=>{sure=0;$("bd-del").textContent="自分の点を消す"};
+$("bd-del").addEventListener("click",()=>{if(!sure){sure=setTimeout(un,5000);$("bd-del").textContent="もう一度押すと、"+nm(lv)+"の自分の点を消します";return}clearTimeout(sure);un();work(async()=>{say("消しています…");await store.remove(lv);await show(lv,true);say("このスマホから載せた、"+nm(lv)+"の点を消しました。")})});
+/* 開いている間は、ほかの人の点が届くと自動で出る。20秒ごと、しまってある時は休み、30分で止まる */
+let tick=0;setInterval(()=>{if(tick>=90||document.hidden||busy||!$("bd-l").getClientRects().length)return;tick++;look()},20000);
+const api={async open(l,score,name){got=Number.isInteger(score)?{l,s:score}:null;const n=clean(name),go=got&&kept&&(!n||n===kept);tick=0;if(got){$("bd-h").replaceChildren(nm(l)+" ",el("b",P(score))," を載せますか？");$("bd-n").value=n||kept}un();
+ const L=LV.some(x=>x[0]===l)?l:"l1";if(go){lv=L;rows=[];draw();$("bd-form").hidden=true;await send(kept);if(got)draw();return}return show(L)},reload:()=>show(lv,true),get lv(){return lv}};
+return api};
+/* 置き場所: Firestore。公式の部品は使わず、決まった窓口(REST)だけを呼ぶ。
+   C={key,project,board,emu} 。key は公開してよい番号で、守るのは rules の方 */
+const FireStore=C=>{
+const er=say=>Object.assign(new Error(say),{say}),E=C.emu,A=E?`http://${E.auth}/identitytoolkit.googleapis.com`:"https://identitytoolkit.googleapis.com",T=E?`http://${E.auth}/securetoken.googleapis.com`:"https://securetoken.googleapis.com",F=E?`http://${E.fire}`:"https://firestore.googleapis.com";
+const root=`projects/${C.project}/databases/(default)/documents`,dir=l=>`${root}/boards/${C.board}/${l}`,KEY="otoshi-rank-id";
+let me=null;try{me=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}if(!me?.uid||!me.rt)me=null;
+const call=async(u,o)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),15000);let r,j;try{r=await fetch(u,{...o,signal:c.signal});j=await r.json()}finally{clearTimeout(t)}
+ if(!r.ok){const s=(Array.isArray(j)?j[0]:j)?.error||{},e=new Error(s.message||r.status);e.http=r.status;e.say=r.status===429?"今日は使う人が多く、いっぱいです。明日また試してください。":r.status===403?"載せられませんでした。少し待ってから、もう一度押してください。":"";throw e}return j};
+const post=(u,b,h)=>call(u,{method:"POST",headers:{"Content-Type":"application/json",...h},body:JSON.stringify(b)});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({uid:me.uid,rt:me.rt}))}catch{}};
+/* 名前のない登録(匿名)。メールもパスワードも要らず、スマホを見分ける番号だけが付く。初めて載せる時に作る */
+const join=async()=>{const j=await post(`${A}/v1/accounts:signUp?key=${C.key}`,{returnSecureToken:true});me={uid:j.localId,rt:j.refreshToken,tk:j.idToken,end:Date.now()+(j.expiresIn-120)*1000};save()};
+const auth=async()=>{if(!me)await join();else if(!me.tk||Date.now()>me.end)try{const j=await call(`${T}/v1/token?key=${C.key}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(me.rt)});me={uid:j.user_id,rt:j.refresh_token,tk:j.id_token,end:Date.now()+(j.expires_in-120)*1000};save()}catch(e){if(e.http===400)await join();else throw e}return{Authorization:"Bearer "+me.tk}};
+const mine=id=>!!me&&id.startsWith(me.uid+"_");
+const row=d=>{const f=d.fields||{},id=d.name.split("/").pop();return{id,n:String(f.n?.stringValue||""),s:Number(f.s?.integerValue),t:Date.parse(f.t?.timestampValue)||0,me:mine(id)}};
+/* 自分の分は、50位より下でも見つけられるように、番号で直接見る */
+const own=async l=>{if(!me)return[];const r=await post(`${F}/v1/${root}:batchGet`,{documents:[0,1,2,3,4].map(i=>`${dir(l)}/${me.uid}_${i}`)});return r.filter(x=>x.found).map(x=>row(x.found))};
+return{
+ async list(l){const r=await post(`${F}/v1/${root}/boards/${C.board}:runQuery`,{structuredQuery:{from:[{collectionId:l}],orderBy:[{field:{fieldPath:"s"},direction:"DESCENDING"}],limit:50}}).catch(e=>{if(e.http===403)e.say="この順位の表は、いまは開けません。";throw e});return r.filter(x=>x.document).map(x=>row(x.document)).filter(x=>x.n&&Number.isInteger(x.s))},
+ async add(l,n,s){const h=await auth(),o=await own(l),same=o.find(x=>x.n===n);if(same&&same.s>=s)return"kept";const used=o.map(x=>x.id),id=same?.id||[0,1,2,3,4].map(i=>me.uid+"_"+i).find(x=>!used.includes(x));if(!id)throw er("1台のスマホから載せられるのは、1つの級に5人までです。");
+  await post(`${F}/v1/${root}:commit`,{writes:[{update:{name:`${dir(l)}/${id}`,fields:{n:{stringValue:n},s:{integerValue:String(s)}}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}]}]},h);return"ok"},
+ async remove(l){const h=await auth();const o=await own(l);if(o.length)await post(`${F}/v1/${root}:commit`,{writes:o.map(x=>({delete:`${dir(l)}/${x.id}`}))},h)}}};
+/* 開いた時の # から、合言葉(b)、級(l)、点(s)、名前(n)を受け取る。点と名前は受け取ったら # から消す */
+const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally"};
+if(!/^[A-Za-z0-9]{20,}$/.test(b)){document.getElementById("bd-m").textContent="お年玉ラリーの「みんなの順位」のボタンから開いてください。";document.getElementById("bd-re").hidden=true}
+else{try{history.replaceState(null,"","#b="+b+"&l="+l)}catch{}Board(FireStore({...CF,board:b})).open(l,s,Q.get("n")||"")}
+}
+</script></body></html>
