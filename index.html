@@ -117,13 +117,15 @@ return{
  async remove(l){const h=await auth();const o=await own(l);if(o.length)await post(`${F}/v1/${root}:commit`,{writes:o.map(x=>({delete:`${dir(l)}/${x.id}`}))},h)}}};
 /* 開いた時の # から、合言葉(b)、級(l)、点(s)、名前(n)を受け取る。点と名前は受け取ったら # から消す */
 const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally", "seed": ["B0VffmmGBmfs1ei2RC7Oqxp03rB2", "J2zjx8vtaKRHvnBEmLkXLHK7Gdt1"]};
-/* 戻り先(g)は、決まった2つのページの番号だけを通す。ここには番号の指紋だけを置く */
-const GP=["a45bfceb13d5575cfa957920abc73136b34ab9e2a4af5aebbbdf48ee3324e58b", "cb8d1e54d80dc7ace0fa89d269cad3dec6230c34b389d17ceb3c4e7535dba390"],g=/^[A-Za-z0-9]{22}$/.test(Q.get("g")||"")?Q.get("g"):"",
+/* 戻り先(g)は、決まった2つのページの番号だけを通す。ここには番号の指紋(GP)だけを置く。
+   g が無い時は、合言葉(b)で GX を読んで、元のページへ戻す */
+const GP=["a45bfceb13d5575cfa957920abc73136b34ab9e2a4af5aebbbdf48ee3324e58b", "cb8d1e54d80dc7ace0fa89d269cad3dec6230c34b389d17ceb3c4e7535dba390"],GX="dd5ca3d6823c3625beb9b4f0569e5dbe0cb51762aaa0",g=/^[A-Za-z0-9]{22}$/.test(Q.get("g")||"")?Q.get("g"):"",sha=async t=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t))),
+known=async t=>GP.includes([...await sha(t)].map(x=>x.toString(16).padStart(2,"0")).join("")),
 /* 遊ぶページから今開いたばかり(r)で、元の画面が後ろに残っている時は、ここを閉じて戻る。画面が増えない */
 fresh=Q.get("r")==="1"&&!!document.referrer&&history.length<=1;
-(async()=>{let ok=false;try{const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(g)))].map(x=>x.toString(16).padStart(2,"0")).join("");ok=!!g&&GP.includes(h)}catch{}
-if(!ok){document.getElementById("bk-n").hidden=false;return}
-for(const a of document.querySelectorAll(".bk")){a.href="https://claude.ai/artifact/"+g;a.hidden=false;a.addEventListener("click",e=>{if(!fresh)return;e.preventDefault();window.close();setTimeout(()=>{location.href=a.href},500)})}})();
+(async()=>{let to="";try{if(g&&await known(g))to=g;else{const k=await sha("back:"+b),d=String.fromCharCode(...GX.match(/../g).map((x,i)=>parseInt(x,16)^k[i]));if(await known(d))to=d}}catch{}
+if(!to){document.getElementById("bk-n").hidden=false;return}
+for(const a of document.querySelectorAll(".bk")){a.href="https://claude.ai/artifact/"+to;a.hidden=false;a.addEventListener("click",e=>{if(!fresh)return;e.preventDefault();window.close();setTimeout(()=>{location.href=a.href},500)})}})();
 if(!/^[A-Za-z0-9]{20,}$/.test(b)){document.getElementById("bd-m").textContent="お年玉ラリーの「みんなの順位」のボタンから開いてください。";document.getElementById("bd-re").hidden=true}
 else{try{history.replaceState(null,"","#b="+b+"&l="+l+(g?"&g="+g:""))}catch{}Board(FireStore({...CF,board:b})).open(l,s,Q.get("n")||"")}
 }
