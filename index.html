@@ -30,7 +30,8 @@ input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;bord
 #bd-pod li.me span,#bd-pod li.me em{background:#ffd60a;color:#14130f}#bd-pod li.me span{border-radius:10px 10px 0 0;padding-top:3px}#bd-pod li.me em{border-radius:0 0 10px 10px}
 #bd-in{max-width:600px;margin:auto;padding:14px 16px 40px}
 #bd-tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto 0}
-#bd-tab button{min-height:50px;font-size:18px;border-color:var(--ink);border-width:3px;border-radius:14px;--dp:3px;--sh:var(--dk);padding:0}#bd-tab button[aria-pressed=true]{background:var(--ink);color:#fff}
+#bd-tab button{min-height:50px;font-size:18px;border-color:var(--ink);border-width:3px;border-radius:14px;--dp:3px;--sh:var(--dk);padding:0}#bd-tab button:nth-child(4){grid-column:1/-1;background:#121625;color:#ffe9a6;min-height:46px}#bd-tab button[aria-pressed=true]{background:var(--ink);color:#fff}
+#bd-tab button:nth-child(4)[aria-pressed=true]{background:#121625;color:#ffe9a6;outline:4px solid var(--gold)}
 #bd-l{margin:0;padding:0;list-style:none}#bd-l li{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:2px solid var(--rule);font-weight:800;line-height:1.25}
 #bd-l i{font-style:normal;font-size:17px}#bd-l span{font-size:18px;overflow-wrap:anywhere}#bd-l em{font-style:normal;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #bd-l li.me{background:#ffd60a;color:#14130f;border:4px solid #14130f;border-radius:12px}
@@ -83,7 +84,7 @@ input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;bord
 /* みんなの順位。置き場所(store)は list(級) add(級,名前,点,感想,押したタイミング) remove(級) の3つだけ。
    list は [{id,n,s,k,v,t,me}] を返す。画面はどの置き場所でも同じ */
 const Board=store=>{
-const $=i=>document.getElementById(i),LV=[["l1","初級"],["l2","中級"],["l3","上級"]],nm=l=>LV.find(x=>x[0]===l)?.[1]||"",P=x=>(x<0?"−"+-x:x)+"点";
+const $=i=>document.getElementById(i),LV=[["l1","初級"],["l2","中級"],["l3","上級"],["l4","ナイトSS"]],nm=l=>LV.find(x=>x[0]===l)?.[1]||"",P=x=>(x<0?"−"+-x:x)+"点";
 const WIN=6; // 入賞は6位まで
 const clean=(s,z=12)=>{const a=[...String(s||"").replace(/\s+/g," ").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g,"").trim()];while(a.join("").length>z)a.pop();return a.join("")};
 /* 前に載せた名前。次からは、同じ名前なら確かめる画面を出さずに載せる */
@@ -153,15 +154,15 @@ return{
   await post(`${F}/v1/${root}:commit`,{writes:[{update:{name:`${dir(l)}/${id}`,fields:{n:{stringValue:n},s:{integerValue:String(s)},...(k?{k:{stringValue:k}}:{}),...(v?{v:{stringValue:v}}:{})}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}]}]},h);return low?"talk":"ok"},
  async remove(l){const h=await auth();const o=await own(l);if(o.length)await post(`${F}/v1/${root}:commit`,{writes:o.map(x=>({delete:`${dir(l)}/${x.id}`}))},h)}}};
 /* 1位から3位までの押し方を、音なしで見せる。CH=級ごとの [曲の版, [[キターの時刻, 見え始めてからの長さ, 車番]...]]。時刻は0.001秒。選手の名前と曲は入れない
-   v=曲の版;突然の車の時刻,ずれ;車ごとのずれ;車がいない時に押した時刻 */
+   v=曲の版;突然の車の時刻,ずれ(3回なら3組);車ごとのずれ;車がいない時に押した時刻 */
 const Replay=(CH,song)=>{
-const $=i=>document.getElementById(i),RU={l1:{per:1,cap:40,miss:60,air:0},l2:{per:2,cap:80,miss:120,air:0},l3:{per:3,cap:120,miss:200,air:30,bonus:150,sud:200}};
+const $=i=>document.getElementById(i),RU={l1:{per:1,cap:40,miss:60,air:0},l2:{per:2,cap:80,miss:120,air:0},l3:{per:3,cap:120,miss:200,air:30,bonus:150,sud:200},l4:{per:3,cap:120,miss:200,air:30,bonus:150,sud:200,n:3}};
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},cs=o=>Math.round(Math.abs(o)/10);
 const num=x=>/^-?\d{1,6}$/.test(x)?+x:x==="x"?null:NaN;
 const read=(l,r)=>{const c=CH[l],u=RU[l],p=String(r?.v||"").split(";");if(!c||p.length!==4)return"none";if(p[0]!==c[0])return"old";
- const o=p[2].split(",").map(num),air=p[3]?p[3].split(",").map(num):[],sd=p[1]?p[1].split(",").map(num):null;
- if(o.length!==c[1].length||[...o,...air,...(sd||[])].some(Number.isNaN)||air.includes(null)||(sd&&(sd.length!==2||sd[0]==null)))return"bad";
- const a=c[1].map(([t,k,no],i)=>({t,k,no,o:o[i]}));if(sd)a.push({t:sd[0],k:160,no:7,o:sd[1],sud:true});a.sort((x,y)=>x.t-y.t);
+ const o=p[2].split(",").map(num),air=p[3]?p[3].split(",").map(num):[],sd=p[1]?p[1].split(",").map(num):[];
+ if(o.length!==c[1].length||[...o,...air,...sd].some(Number.isNaN)||air.includes(null)||sd.length%2||sd.length>6||sd.some((x,i)=>i%2===0&&x==null))return"bad";
+ const a=c[1].map(([t,k,no],i)=>({t,k,no,o:o[i]}));for(let i=0;i<sd.length;i+=2)a.push({t:sd[i],k:160,no:7,o:sd[i+1],sud:true});a.sort((x,y)=>x.t-y.t);
  for(const x of a)x.d=x.sud?x.o==null?u.sud:-u.bonus:x.o==null?u.miss:cs(x.o)<=2?0:Math.min(u.cap,cs(x.o)*u.per);
  const s=1000-a.reduce((n,x)=>n+x.d,0)-air.length*u.air;if(Math.abs(s-r.s)>3)return"bad"; // 点と合わない記録は出さない
  return{a,air,l,r,u}};
@@ -184,7 +185,7 @@ for(const b of $("rp-sp").children)b.addEventListener("click",()=>{sp=+b.dataset
 const list=()=>$("rp-l").replaceChildren(...D.a.map((x,n)=>{const l=el("li",x.sud?"sud":""),b=el("button"),k=el("span","tr"),d=el("i");b.type="button";if(x.o==null)k.classList.add("no");else{d.style.left=(50-Math.max(-1,Math.min(1,x.sud?0:x.o/300))*46)+"%";d.className=ok(x)?"ok":"";k.append(d)}b.append(el("b","",x.no),k,el("span","tx",say(x)),el("em","",pm(x.d)));b.addEventListener("click",()=>{go(n);paint();$("rp-lane").scrollIntoView({block:"center"});if(!on)play()});l.append(b);return l}));
 /* 曲つきで見る時に、遊ぶページへ渡す名札。英字と数字だけ */
 const Z="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",z=(n,w)=>{let s="";while(w--){s=Z[n%62]+s;n=Math.floor(n/62)}return s},zo=o=>z(o==null?3843:Math.max(0,Math.min(3000,o+1500)),2);
-const tag=(k=D.r.k)=>{const s=D.a.find(x=>x.sud);return"r"+k+"p"+D.l[1]+D.r.v.slice(0,6)+(s?z(s.t,3)+zo(s.o):"zzzzz")+D.a.filter(x=>!x.sud).map(x=>zo(x.o)).join("")+D.air.map(t=>z(t,3)).join("")};
+const tag=(k=D.r.k)=>{const s=D.a.filter(x=>x.sud),n=D.u.n||1;return"r"+k+"p"+D.l[1]+D.r.v.slice(0,6)+Array.from({length:n},(_,i)=>s[i]?z(s[i].t,3)+zo(s[i].o):"zzzzz").join("")+D.a.filter(x=>!x.sud).map(x=>zo(x.o)).join("")+D.air.map(t=>z(t,3)).join("")};
 const hon=n=>/(さん|くん|君|様|ちゃん)$/.test(n)?n:n+"さん",id=r=>r.n+"|"+r.s+"|"+r.v;
 let cur="",C=[];
 const mark=()=>{for(const b of $("rp-os").children)b.setAttribute("aria-pressed",String(!!cur&&b.dataset.i===cur))};
@@ -203,14 +204,14 @@ return(l,top,ready)=>{const k=l+"|"+ready+"|"+top.map(r=>r.k+id(r)).join("|");if
  $("rp-n").textContent=T.join("");$("rp-n").hidden=!T.length;
  if(!cur)return;const q=a.find(([r,d])=>id(r)===cur&&typeof d!=="string");if(lv!==l||!q)shut();else{$("rp-h").textContent=q[0].k+"位 "+hon(q[0].n);song(tag(q[0].k));mark()}}};
 /* 開いた時の # から、合言葉(b)、級(l)、点(s)、名前(n)を受け取る。点と名前は受け取ったら # から消す */
-const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally", "seed": ["B0VffmmGBmfs1ei2RC7Oqxp03rB2", "J2zjx8vtaKRHvnBEmLkXLHK7Gdt1"]};
+const Q=new URLSearchParams(location.hash.slice(1)),b=Q.get("b")||"",l=Q.get("l")||"l1",s=/^-?\d{1,4}$/.test(Q.get("s")||"")?+Q.get("s"):null,CF={"key": "AIzaSyBY5skXuuMBFFV55LF4utVuHMF4h50faH4", "project": "otoshidama-rally", "seed": ["B0VffmmGBmfs1ei2RC7Oqxp03rB2", "J2zjx8vtaKRHvnBEmLkXLHK7Gdt1", "YZK3o6IpGlS1ogq3EzdNw8xn1e32"]};
 /* 戻り先(g)は、決まった2つのページの番号だけを通す。ここには番号の指紋(GP)だけを置く。
    g が無い時は、合言葉(b)で GX を読んで、元のページへ戻す */
 const GP=["a45bfceb13d5575cfa957920abc73136b34ab9e2a4af5aebbbdf48ee3324e58b", "cb8d1e54d80dc7ace0fa89d269cad3dec6230c34b389d17ceb3c4e7535dba390"],GX="dd5ca3d6823c3625beb9b4f0569e5dbe0cb51762aaa0",g=/^[A-Za-z0-9]{22}$/.test(Q.get("g")||"")?Q.get("g"):"",sha=async t=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t))),
 known=async t=>GP.includes([...await sha(t)].map(x=>x.toString(16).padStart(2,"0")).join("")),
 /* 遊ぶページから今開いたばかり(r)で、元の画面が後ろに残っている時は、ここを閉じて戻る。画面が増えない */
 fresh=Q.get("r")==="1"&&!!document.referrer&&history.length<=1;
-const LN={l1:"初級",l2:"中級",l3:"上級"},from=LN[l]?l:"l1";let back="",onback=null,now=from;
+const LN={l1:"初級",l2:"中級",l3:"上級",l4:"ナイトSS"},from=LN[l]?l:"l1";let back="",onback=null,now=from;
 const play=()=>{for(const a of document.querySelectorAll(".bk")){a.textContent=LN[now]+"で遊ぶ";if(back)a.href=back+"#lv"+now.slice(1)}};play();
 (async()=>{let to="";try{if(g&&await known(g))to=g;else{const k=await sha("back:"+b),d=String.fromCharCode(...GX.match(/../g).map((x,i)=>parseInt(x,16)^k[i]));if(await known(d))to=d}}catch{}
 if(!to){document.getElementById("bk-n").hidden=false;return}
@@ -218,6 +219,6 @@ back="https://claude.ai/artifact/"+to;onback?.();play();
 /* 閉じて戻るのは、来た時と同じ級の時だけ。別の級なら、その級を選んだ画面を開く */
 for(const a of document.querySelectorAll(".bk")){a.hidden=false;a.addEventListener("click",e=>{if(!fresh||now!==from)return;e.preventDefault();window.close();setTimeout(()=>{location.href=a.href},500)})}})();
 if(!/^[A-Za-z0-9]{20,}$/.test(b)){document.getElementById("bd-m").textContent="お年玉ラリーの「みんなの順位」のボタンから開いてください。";document.getElementById("bd-re").hidden=true}
-else{try{history.replaceState(null,"","#b="+b+"&l="+l+(g?"&g="+g:""))}catch{}const BD=Board(FireStore({...CF,board:b})),CH={"l1":["b3ec00",[[7333,666,1],[10000,667,2],[12667,667,3],[15333,666,4],[18000,667,5],[31333,666,1],[34000,667,2],[36667,667,3],[39333,666,4],[42000,667,5],[57333,666,7]]],"l2":["e8ddf2",[[10000,667,1],[12667,667,2],[15333,666,3],[18000,667,4],[20667,667,5],[31333,666,12],[34000,667,13],[36667,667,14],[39333,666,20],[42000,667,22],[47333,666,36],[50000,667,37],[52667,667,38],[55333,666,39],[58000,667,40],[62667,667,7]]],"l3":["dbc3c0",[[10000,667,1],[12667,667,2],[15733,800,3],[18933,800,4],[21489,585,5],[32837,631,12],[35364,632,13],[38567,858,14],[41995,857,20],[44527,558,22],[52085,1000,36],[56085,1000,37],[59335,750,38],[61841,585,39],[65699,1091,40],[71457,667,50],[74123,666,51],[76464,558,52],[78697,558,54],[81738,828,55],[83899,667,41],[110873,615,64],[113335,616,65],[116719,923,66],[120412,923,67],[122935,534,68]]]};let tag="";const song=t=>{if(t)tag=t;const a=document.getElementById("rp-a");if(back&&tag){a.href=back+"#"+tag;a.hidden=false}};const RP=Replay(CH,song);BD.ontop=(l,...a)=>{RP(l,...a);if(l!==now){now=l;play()}};onback=()=>song("");BD.open(l,s,Q.get("n")||"",Q.get("k")||"",Q.get("v")||"")}
+else{try{history.replaceState(null,"","#b="+b+"&l="+l+(g?"&g="+g:""))}catch{}const BD=Board(FireStore({...CF,board:b})),CH={"l1":["b3ec00",[[7333,666,1],[10000,667,2],[12667,667,3],[15333,666,4],[18000,667,5],[31333,666,1],[34000,667,2],[36667,667,3],[39333,666,4],[42000,667,5],[57333,666,7]]],"l2":["e8ddf2",[[10000,667,1],[12667,667,2],[15333,666,3],[18000,667,4],[20667,667,5],[31333,666,12],[34000,667,13],[36667,667,14],[39333,666,20],[42000,667,22],[47333,666,36],[50000,667,37],[52667,667,38],[55333,666,39],[58000,667,40],[62667,667,7]]],"l3":["dbc3c0",[[10000,667,1],[12667,667,2],[15733,800,3],[18933,800,4],[21489,585,5],[32837,631,12],[35364,632,13],[38567,858,14],[41995,857,20],[44527,558,22],[52085,1000,36],[56085,1000,37],[59335,750,38],[61841,585,39],[65699,1091,40],[71457,667,50],[74123,666,51],[76464,558,52],[78697,558,54],[81738,828,55],[83899,667,41],[110873,615,64],[113335,616,65],[116719,923,66],[120412,923,67],[122935,534,68]]],"l4":["dbc3c0",[[10000,667,1],[12667,667,2],[15733,800,3],[18933,800,4],[21489,585,5],[32837,631,12],[35364,632,13],[38567,858,14],[41995,857,20],[44527,558,22],[52085,1000,36],[56085,1000,37],[59335,750,38],[61841,585,39],[65699,1091,40],[71457,667,50],[74123,666,51],[76464,558,52],[78697,558,54],[81738,828,55],[83899,667,41],[110873,615,64],[113335,616,65],[116719,923,66],[120412,923,67],[122935,534,68]]]};let tag="";const song=t=>{if(t)tag=t;const a=document.getElementById("rp-a");if(back&&tag){a.href=back+"#"+tag;a.hidden=false}};const RP=Replay(CH,song);BD.ontop=(l,...a)=>{RP(l,...a);if(l!==now){now=l;play()}};onback=()=>song("");BD.open(l,s,Q.get("n")||"",Q.get("k")||"",Q.get("v")||"")}
 }
 </script></body></html>
