@@ -77,7 +77,7 @@ input,textarea{font:inherit;font-size:18px;color:var(--ink);background:#fff;bord
 <p id="rp-s"></p><p class="ax" aria-hidden="true"><span>遅い</span><span>ぴったり</span><span>早い</span></p><ol id="rp-l"></ol><small>音は出ません。車を押すと、そこから見られます。</small></section>
 <div id="bd-talk"></div><ol id="bd-l"></ol>
 <div class="bd2"><a class="btn bk" hidden>もう一回遊ぶ</a><button type="button" id="bd-re">今すぐ新しくする</button><button type="button" id="bd-del" hidden>自分の点を消す</button><!--BD-EXTRA--></div>
-<small>開いている間は、20秒ごとに自動で新しくなります。表に残すのは、名前、級、点、感想、押したタイミング、送った時刻と、送ったスマホを見分けるための番号だけです。同じ名前は、いちばん良い点だけが残ります。困る感想は、お年玉をくれた人に知らせてください。消せます。点は遊んだ人のスマホで数えた物なので、遊び用の順位です。</small></div>
+<small>開いている間は、20秒ごとに自動で新しくなります。表に残すのは、名前、級、点、感想、押したタイミング、送った時刻と、送ったスマホを見分けるための番号だけです。同じ名前は、いちばん良い点だけを出します。困る感想は、お年玉をくれた人に知らせてください。消せます。点は遊んだ人のスマホで数えた物なので、遊び用の順位です。</small></div>
 </main>
 <script>
 {
@@ -116,8 +116,8 @@ const show=async(l,quiet)=>{const me=++turn;if(l!==lv){rows=[];ready=false}lv=l;
 /* 裏で読む。変わった時だけ描き直し、つながらない時は何も言わない */
 const look=async()=>{const me=turn;try{const a=(await store.list(lv)).sort((x,y)=>y.s-x.s||x.t-y.t);if(me!==turn||busy||same(a))return;rows=a;draw()}catch{}};
 const work=async f=>{if(busy)return;busy=true;for(const i of["bd-go","bd-del","bd-re"])$(i).disabled=true;try{await f()}catch(e){say(why(e),true)}finally{busy=false;for(const i of["bd-go","bd-del","bd-re"])$(i).disabled=false}};
-const send=(n,talk)=>work(async()=>{say("送っています…");const g=got,r=await store.add(g.l,n,g.s,talk,g.v);keep(n);api.onname?.(n);got=null;draw();await show(g.l,true);const i=rows.findIndex(x=>x.me&&x.n===n);
-  const k=i<0?0:rows.filter(x=>x.s>rows[i].s).length+1;say(r==="kept"?hon(n)+"の前の点の方が良いので、前の点を残しました。":r==="talk"?hon(n)+"の感想を新しくしました。点は、良い方の前の点のままです。":k&&k<=WIN?hon(n)+"の点が、"+nm(g.l)+"の"+k+"位に載りました。入賞です！":k?hon(n)+"の点を載せました。"+nm(g.l)+"の"+k+"位です。入賞は"+WIN+"位まで。":"載せました。");(document.querySelector("#bd-l .me")||$("bd-m")).scrollIntoView({block:"center"})});
+const send=(n,talk)=>work(async()=>{say("送っています…");const g=got,r=await store.add(g.l,n,g.s,talk,g.v);keep(n);api.onname?.(n);got=null;draw();await show(g.l,true);const nk=x=>x.replace(/(さん|くん|君|様|ちゃん)$/,""),i=rows.findIndex(x=>x.me&&nk(x.n)===nk(n));
+  const k=i<0?0:rows.filter(x=>x.s>rows[i].s).length+1;say(r==="ok"&&i>=0&&rows[i].s>g.s?hon(n)+"の点を載せました。同じ名前の、もっと良い点があるので、表にはそちらを出しています。":r==="kept"?hon(n)+"の前の点の方が良いので、前の点を残しました。":r==="talk"?hon(n)+"の感想を新しくしました。点は、良い方の前の点のままです。":k&&k<=WIN?hon(n)+"の点が、"+nm(g.l)+"の"+k+"位に載りました。入賞です！":k?hon(n)+"の点を載せました。"+nm(g.l)+"の"+k+"位です。入賞は"+WIN+"位まで。":"載せました。");(document.querySelector("#bd-l .me")||$("bd-m")).scrollIntoView({block:"center"})});
 $("bd-form").addEventListener("submit",e=>{e.preventDefault();const n=clean($("bd-n").value);if(!n){say("名前を入れてください。あだ名で大丈夫です。",true);$("bd-n").focus();return}
  $("bd-n").blur();$("bd-k").blur();send(n,clean($("bd-k").value,100))});
 $("bd-re").addEventListener("click",()=>work(()=>show(lv)));
@@ -145,8 +145,8 @@ const mine=id=>!!me&&id.startsWith(me.uid+"_");
 const row=d=>{const f=d.fields||{},id=d.name.split("/").pop();return{id,n:String(f.n?.stringValue||""),k:String(f.k?.stringValue||""),v:String(f.v?.stringValue||""),s:Number(f.s?.integerValue),t:Date.parse(f.t?.timestampValue)||0,me:mine(id)}};
 /* 自分の分は、50位より下でも見つけられるように、番号で直接見る */
 const own=async l=>{if(!me)return[];const r=await post(`${F}/v1/${root}:batchGet`,{documents:[0,1,2,3,4].map(i=>`${dir(l)}/${me.uid}_${i}`)});return r.filter(x=>x.found).map(x=>row(x.found))};
-/* 始めに入れておいた点。本人が同じ名前で載せたら、良い方の1つだけを出す */
-const old=x=>[C.seed||[]].flat().some(u=>x.id.startsWith(u+"_")),nk=n=>n.replace(/(さん|くん|君|様|ちゃん)$/,""),tidy=a=>{const gone=new Set;for(const o of a.filter(old))for(const r of a)if(!old(r)&&nk(r.n)===nk(o.n)){if(r.s>=o.s){gone.add(o);r.k=r.k||o.k}else{gone.add(r);o.me=o.me||r.me;o.k=r.k||o.k}}return a.filter(x=>!gone.has(x))};
+/* 同じ名前(さん、くん などは除いて比べる)は、良い方の1つだけを見せる。保存してある点は消さない。同じ点なら先に載せた方 */
+const nk=n=>n.replace(/(さん|くん|君|様|ちゃん)$/,""),tidy=a=>{const m=new Map;for(const r of a.slice().sort((x,y)=>y.s-x.s||x.t-y.t)){const o=m.get(nk(r.n));if(!o)m.set(nk(r.n),r);else{o.k=o.k||r.k;o.me=o.me||r.me}}return[...m.values()]};
 return{
  async list(l){const r=await post(`${F}/v1/${root}/boards/${C.board}:runQuery`,{structuredQuery:{from:[{collectionId:l}],orderBy:[{field:{fieldPath:"s"},direction:"DESCENDING"}],limit:50}}).catch(e=>{if(e.http===403)e.say="この順位の表は、いまは開けません。";throw e});return tidy(r.filter(x=>x.document).map(x=>row(x.document)).filter(x=>x.n&&Number.isInteger(x.s)))},
  /* k=感想、v=押したタイミング(1位の再生に使う)。前の点の方が良い時は、点はそのままで、感想だけ新しくする */
